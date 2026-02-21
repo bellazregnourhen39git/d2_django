@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row min-vh-75 mt-4 justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="pro-card overflow-hidden">
+            <div class="card-header d-flex align-items-center gap-3 border-bottom">
+                <div class="p-2 rounded shadow-sm" style="background: rgba(255,255,255,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white"
+                        class="bi bi-person-plus-fill" viewBox="0 0 16 16">
+                        <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                        <path fill-rule="evenodd"
+                            d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5Z" />
+                    </svg>
+                </div>
+                <div>
+                    <h5 class="m-0 text-white fw-bold">Register New Patient</h5>
+                    <p class="text-white-50 small mb-0">Fill in the details below to add a record.</p>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label-pro text-white-50">First Name *</label>
+                            <input type="text" name="first_name" class="form-control-pro w-100" placeholder="e.g. Jane"
+                                required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label-pro text-white-50">Last Name *</label>
+                            <input type="text" name="last_name" class="form-control-pro w-100" placeholder="e.g. Doe"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label-pro text-white-50">Age *</label>
+                            <input type="number" name="age" class="form-control-pro w-100" placeholder="0" required
+                                min="0">
+                        </div>
+                        <div class="col-md-8 mb-4">
+                            <label class="form-label-pro text-white-50">Email Address *</label>
+                            <input type="email" name="email" class="form-control-pro w-100"
+                                placeholder="jane.doe@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label-pro text-white-50">Phone Number</label>
+                        <input type="text" name="phone" class="form-control-pro w-100" placeholder="+1 (555) 000-0000">
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-3 pt-3 border-top mt-4 border-light">
+                        <a href="{% url 'patient_list' %}" class="btn btn-pro btn-pro-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-pro btn-pro-primary px-4">Save Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
