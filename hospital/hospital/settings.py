@@ -78,7 +78,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'hospital_db',
         'USER': 'root',
-        'PASSWORD': ' ',
+        'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '3306',
     }
